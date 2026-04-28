@@ -1,0 +1,660 @@
+﻿<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Store | Ultra Premium</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #00ff88;
+            --accent: #ff007a;
+            --dark: #05070a;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Rajdhani', sans-serif; }
+        
+        body { 
+            background: var(--dark);
+            background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #05070a 100%);
+            color: white; 
+            min-height: 100vh;
+            padding-bottom: 110px;
+        }
+        /* Circular Neon Loader */
+#preloader {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #05070a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.loader-content {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Outer Spinning Ring */
+.circle-loader {
+    width: 150px;
+    height: 150px;
+    border: 3px solid transparent;
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.circle-loader::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 3px solid transparent;
+    border-top: 3px solid var(--secondary);
+    border-radius: 50%;
+    animation: spin 2s linear infinite;
+}
+
+.circle-loader::after {
+    content: '';
+    position: absolute;
+    top: 25px; left: 25px; right: 25px; bottom: 25px;
+    border: 3px solid transparent;
+    border-top: 3px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 3s linear infinite;
+}
+
+/* Middle Text Animation */
+.loader-text {
+    position: absolute;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary);
+    animation: pulseText 1.5s infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* Smooth Fade Out */
+.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+        header { 
+            padding: 20px; text-align: center; background: rgba(5, 7, 10, 0.8);
+            backdrop-filter: blur(15px); border-bottom: 2px solid var(--primary);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--primary); text-shadow: 0 0 10px var(--primary); text-transform: uppercase; }
+
+        /* SEARCH & FILTER AREA */
+        .search-container { padding: 15px 20px; position: sticky; top: 70px; background: var(--dark); z-index: 999; }
+        .search-box { 
+            display: flex; background: var(--glass); border: 1px solid rgba(255,255,255,0.1); 
+            border-radius: 12px; padding: 12px 15px; align-items: center; margin-bottom: 12px;
+        }
+        .search-box input { background: transparent; border: none; color: white; margin-left: 10px; width: 100%; outline: none; }
+
+        .filter-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
+        .filter-scroll::-webkit-scrollbar { display: none; }
+        .filter-chip { background: var(--glass); padding: 8px 18px; border-radius: 20px; white-space: nowrap; font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: 0.3s; }
+        .filter-chip.active { background: var(--primary); color: black; font-weight: bold; }
+
+        .page { display: none; padding: 20px; animation: fadeIn 0.4s ease-out; }
+        .active-page { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* HOME PAGE COMPONENTS */
+        .hero-card { 
+            background: linear-gradient(to bottom right, rgba(0,210,255,0.1), transparent); 
+            border-radius: 20px; padding: 25px; border: 1px solid rgba(255,255,255,0.1);
+            text-align: center; margin-bottom: 25px;
+        }
+        .verified-badge { color: var(--secondary); font-weight: bold; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; gap: 5px; }
+
+        .trust-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 25px 0; text-align: center; }
+        .trust-item i { color: var(--secondary); font-size: 1.8rem; margin-bottom: 8px; text-shadow: 0 0 10px var(--secondary); }
+        .trust-item p { font-size: 0.75rem; color: #94a3b8; line-height: 1.2; }
+
+        /* PRODUCT CARD & MEESHO SLIDER */
+        .id-card { 
+            background: var(--glass); border-radius: 18px; padding: 12px; 
+            margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.08);
+            max-width: 450px; margin-left: auto; margin-right: auto;
+        }
+        .slider-wrapper { position: relative; width: 100%; overflow: hidden; border-radius: 12px; aspect-ratio: 16/9; }
+        .id-image-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; height: 100%; }
+        .id-image-container::-webkit-scrollbar { display: none; }
+        .id-image-container img { min-width: 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+
+        .slider-dots { display: flex; justify-content: center; gap: 5px; margin: 10px 0; }
+        .dot { width: 6px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 50%; transition: 0.3s; }
+        .dot.active { background: var(--primary); width: 15px; border-radius: 10px; }
+
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .price { color: var(--secondary); font-size: 1.5rem; font-weight: bold; }
+        .btn-action { background: var(--primary); color: black; padding: 10px 20px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+
+        /* SELL PAGE FORM */
+        .premium-form input, .premium-form textarea { width: 100%; padding: 15px; margin-top: 10px; margin-bottom: 15px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: white; outline: none; }
+        .file-label { display: block; padding: 15px; background: rgba(255,255,255,0.05); border: 1px dashed var(--primary); border-radius: 12px; text-align: center; cursor: pointer; color: var(--primary); font-weight: bold; }
+        #s_images { display: none; }
+        .btn-sell { width: 100%; background: var(--secondary); color: black; padding: 15px; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; }
+
+        /* NAVIGATION */
+        .bottom-nav { position: fixed; bottom: 20px; left: 20px; right: 20px; background: rgba(10, 15, 25, 0.95); backdrop-filter: blur(20px); display: flex; justify-content: space-around; padding: 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); z-index: 1001; }
+        .nav-item { color: #64748b; text-align: center; font-size: 0.75rem; cursor: pointer; text-decoration: none; }
+        .nav-item i { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+        .nav-item.active { color: var(--primary); }
+        .filter-chip i { margin-right: 5px; font-size: 0.8rem; }
+#budget-options { display: flex; animation: fadeIn 0.3s; }
+/* Feature 2: Light Mode Variables */
+body.light-mode {
+    --dark: #f0f2f5;
+    --glass: rgba(0, 0, 0, 0.05);
+    color: #1a1a1a;
+}
+body.light-mode header, body.light-mode .bottom-nav { background: rgba(255, 255, 255, 0.9); border-color: #ddd; }
+body.light-mode .id-card, body.light-mode .search-box { background: white; border-color: #ddd; }
+
+/* Feature 5: Sales Notification Popup */
+#sales-notify {
+    position: fixed; bottom: 100px; left: 20px;
+    background: var(--primary); color: black;
+    padding: 12px 18px; border-radius: 15px;
+    font-weight: bold; font-size: 0.85rem;
+    display: none; animation: slideUp 0.5s ease; z-index: 2000;
+}
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+/* Login Box & Character Style */
+#login-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5, 7, 10, 0.98); backdrop-filter: blur(20px);
+    display: none; justify-content: center; align-items: center; z-index: 10001;
+}
+.login-box {
+    background: var(--glass); padding: 35px; border-radius: 25px;
+    width: 90%; max-width: 400px; border: 1px solid var(--primary);
+    text-align: center; box-shadow: 0 0 40px rgba(0, 210, 255, 0.2);
+}
+.login-box img {
+    width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--primary);
+    margin-bottom: 15px; animation: charFloat 3s ease-in-out infinite;
+}
+@keyframes charFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.btn-auth {
+    width: 100%; padding: 15px; border-radius: 12px; border: none;
+    background: var(--primary); color: black; font-weight: bold; cursor: pointer;
+}
+/* Image slider smooth scroll behavior */
+.id-image-container {
+    scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for cleaner look in all browsers */
+.id-image-container {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+/* Style section-la add pannunga */
+#profile-page {
+    min-height: 80vh;
+    display: none; /* Default-ah hide panni veikanum */
+}
+
+#profile-page.active-page {
+    display: block; /* active aagum pothu mattum theriyum */
+}
+/* --- New Rank Effects --- */
+
+/* GOLD: Golden Circle Glow */
+.profile-img-gold { 
+    border: 3px solid #ffd700 !important; 
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.7); 
+}
+
+/* ELITE: Green Glow + King Crown Setup */
+.profile-img-elite { 
+    border: 3px solid #00ff88 !important; 
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.6); 
+    position: relative;
+}
+
+/* ELITE MASTER: Ultra Pink Glow + Animated Crown */
+.profile-img-master { 
+    border: 4px solid #ff007a !important; 
+    box-shadow: 0 0 30px rgba(255, 0, 122, 0.8); 
+    position: relative;
+    animation: masterBorder 2s infinite alternate;
+}
+
+@keyframes masterBorder {
+    from { box-shadow: 0 0 15px #ff007a; }
+    to { box-shadow: 0 0 35px #ff007a; }
+}
+
+/* Floating Crown Icon Over Profile */
+.crown-overlay {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+    filter: drop-shadow(0 0 10px currentColor);
+    z-index: 10;
+    animation: floatCrown 3s ease-in-out infinite;
+}
+
+@keyframes floatCrown {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+
+    </style>
+</head>
+<body>
+    <div id="preloader">
+    <div class="loader-content">
+        <div class="circle-loader"></div>
+        <div class="loader-text">FF STORE</div>
+    </div>
+</div>
+    <div id="login-overlay">
+    <div class="login-box">
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"> 
+        <h2 style="font-family: 'Orbitron'; color: var(--primary);">SOLDIER LOGIN</h2>
+        
+        <input type="text" id="user-name" placeholder="Enter Nickname" style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 10px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+        
+        <input type="number" id="user-phone" placeholder="WhatsApp Number" style="width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 10px; background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">
+
+        <div id="otp-section" style="display: none;">
+            <input type="number" id="otp-input" placeholder="Enter OTP (Sent to WhatsApp)" style="width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 10px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--secondary);">
+        </div>
+
+        <button id="auth-btn" class="btn-auth" onclick="sendInitialRequest()">START TRADING</button>
+    </div>
+</div>
+
+
+
+<header>
+    <div class="logo">FF STORE PRO</div>
+    <i class="fas fa-moon" id="theme-icon" onclick="toggleTheme()" style="position: absolute; right: 20px; cursor: pointer; color: var(--primary);"></i>
+</header>
+
+<div id="search-area" class="search-container" style="display: none;">
+    <div class="search-box">
+        <i class="fas fa-search" style="color: var(--primary);"></i>
+        <input type="text" id="idSearch" placeholder="Search ID, Evo, Bundles..." onkeyup="filterIDs()">
+    </div>
+    <div class="filter-scroll">
+        <div class="filter-chip active" onclick="filterCategory('all', this)">All IDs</div>
+        <div class="filter-chip" onclick="toggleBudgetList(this)"><i class="fas fa-tags"></i> Budget</div>
+        <div id="budget-options" style="display: none; gap: 10px;">
+            <div class="filter-chip" onclick="filterByPrice(500, this)">Under ₹550</div>
+            <div class="filter-chip" onclick="filterByPrice(1000, this)">Under ₹1100</div>
+        </div>
+        <div class="filter-chip" onclick="filterCategory('evo', this)">Evo Guns</div>
+        <div class="filter-chip" onclick="filterCategory('rare', this)">Rare Bundles</div>
+        <div class="filter-chip" onclick="filterCategory('old', this)">Old ID</div>
+    </div>
+</div>
+
+<div id="home" class="page active-page">
+    <div class="hero-card">
+        <h2 style="color: var(--primary);">Premium Experience</h2>
+        <p style="color: #94a3b8; margin: 10px 0 20px;">The Most Trusted FF Marketplace</p>
+        <div class="verified-badge">Verified ✅</div>
+        <button class="btn-action" style="margin-top: 15px;" onclick="showPage('buy', document.getElementById('nav-buy'))">Visit Store</button>
+    </div>
+    <div class="trust-grid">
+        <div class="trust-item"><i class="fas fa-shield-alt"></i><p>Secure<br>Payment</p></div>
+        <div class="trust-item"><i class="fas fa-bolt"></i><p>Fast<br>Delivery</p></div>
+        <div class="trust-item"><i class="fas fa-user-check"></i><p>Verified<br>Sellers</p></div>
+    </div>
+</div>
+
+<div id="buy" class="page">
+    <div id="id-list">
+  
+    <div class="id-card" data-category="old">
+        <div class="slider-wrapper">
+            <div style="position: absolute; top: 10px; left: 10px; z-index: 10; background: rgba(0, 0, 0, 0.6); padding: 5px 12px; border-radius: 8px; border: 1px solid var(--primary); backdrop-filter: blur(5px);">
+                <span style="font-size: 0.85rem; font-weight: bold; color: var(--primary);">
+                    <i class="fas fa-user"></i> FF ID: †மரணஇ06380
+                </span>
+            </div>
+
+            <div class="id-image-container" onscroll="updateDots(this)">
+                <img src="img1.jpg" alt="1">
+                <img src="img2.jpg" alt="2">
+                <img src="img3.jpg" alt="3">
+                <img src="img4.jpg" alt="4">
+                <img src="img5.jpg" alt="5">
+                <img src="img6.jpg" alt="6">
+                <img src="img7.jpg" alt="7">
+                <img src="img8.jpg" alt="8">
+                <img src="img9.jpg" alt="9">
+                <img src="img10.jpg" alt="10">
+            </div>
+        </div>
+
+        <div class="slider-dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+            <h3 style="font-size: 1.1rem;">MC Funk Bundle</h3>
+            <span style="color: var(--secondary); font-size: 0.8rem; font-weight: bold;">Verified ✅</span>
+        </div>
+        
+        <div style="margin: 5px 0; color: #94a3b8; font-size: 0.85rem; display: flex; gap: 15px;">
+            <span><i class="fas fa-id-card" style="color: var(--primary);"></i> UID: 2288608789</span>
+            <span><i class="fas fa-star" style="color: #ffcc00;"></i> Level: 50</span>
+        </div>
+        
+        <div class="price-row">
+            <span class="price">₹ 180</span>
+            <button class="btn-action" onclick="buyID('MC funk bundle (10 Images)', '₹ 180')">Buy Now</button>
+        </div>
+    </div>
+</div>
+
+    
+
+<div id="sell" class="page">
+    <h2 style="text-align: center; color: var(--secondary); margin-bottom: 20px;">Sell Your Account</h2>
+    <div class="premium-form">
+        <input type="text" id="s_name" placeholder="Full Name">
+        <input type="number" id="s_phone" placeholder="WhatsApp Number">
+        <input type="text" id="s_uid" placeholder="UID & Level">
+        <textarea id="s_desc" placeholder="Highlights..."></textarea>
+        <label for="s_images" class="file-label">Choose ID Images</label>
+        <input type="file" id="s_images" multiple onchange="updateFileCount()">
+        <p id="file-status" style="text-align:center; font-size:0.8rem; margin:10px;">No images selected</p>
+        <input type="number" id="s_price" placeholder="Price (₹)">
+        <button class="btn-sell" onclick="submitSell()">Submit Request</button>
+    </div>
+</div>
+
+<div id="profile-page" class="page">
+    <div class="profile-container" style="text-align: center; background: var(--glass); padding: 30px; border-radius: 25px; border: 1px solid var(--primary); max-width: 400px; margin: 0 auto;">
+        <div class="profile-wrapper" style="position: relative; width: 100px; height: 100px; margin: 0 auto 15px;">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" id="profile-pic-main" style="width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--primary); object-fit: cover;">
+        </div>
+        <h2 id="p-name" style="font-family: 'Orbitron'; color: var(--primary);">Soldier</h2>
+        <p id="p-phone" style="color: #94a3b8; margin-bottom: 20px;">+91 0000000000</p>
+        <div class="stats-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 25px;">
+            <div class="stat-item" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;">
+                <div style="font-size: 1.2rem; font-weight: bold; color: var(--secondary);">0</div><small>Deals</small>
+            </div>
+            <div class="stat-item" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;">
+                <div style="font-size: 1.2rem; font-weight: bold; color: var(--primary);">0</div><small>Level</small>
+            </div>
+            <div class="stat-item" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;">
+                <div id="p-rank" style="font-size: 1rem; font-weight: bold; color: var(--accent);">Bronze</div><small>Rank</small>
+            </div>
+        </div>
+        <button class="btn-sell" style="background: var(--accent); color: white;" onclick="logout()">LOGOUT</button>
+    </div>
+</div>
+
+<div class="bottom-nav">
+    <div class="nav-item active" onclick="showPage('home', this)"><i class="fas fa-home"></i>Home</div>
+    <div id="nav-buy" class="nav-item" onclick="showPage('buy', this)"><i class="fas fa-shopping-bag"></i>Store</div>
+    <div id="nav-sell" class="nav-item" onclick="showPage('sell', this)"><i class="fas fa-plus-circle"></i>Sell</div>
+    <div class="nav-item" onclick="showPage('profile-page', this)"><i class="fas fa-user-circle"></i>Profile</div>
+    <a href="https://wa.me/917845229384" class="nav-item" style="color: #25d366;"><i class="fab fa-whatsapp"></i>Contact</a>
+</div>
+
+
+
+
+<script>
+    // --- 1. CONFIGURATION & DATA ---
+    const myNumber = "917845229384"; // Admin WhatsApp Number
+    
+    const registeredUsers = [
+    { phone: "6379677248", name: "Thivash", rank: "Elite Master", deals: "2", level: "12" },
+    { phone: "9876543210", name: "Santhosh", rank: "Elite", deals: "15", level: "68" },
+    { phone: "1234567890", name: "Arun", rank: "Gold", deals: "5", level: "62" }
+];
+
+
+    // --- 2. LOADING & AUTH LOGIC ---
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const loader = document.getElementById('preloader');
+            if (loader) loader.classList.add('fade-out');
+            checkAuth();
+        }, 2000);
+    });
+
+    function checkAuth() {
+        const savedName = localStorage.getItem('ff_username');
+        if (!savedName) {
+            document.getElementById('login-overlay').style.display = 'flex';
+        }
+    }
+
+    // Global variable for OTP
+// Ithu ovvoru thadavaiyum pudhu number create pannum
+// Random OTP generate aagum
+let generatedOTP = Math.floor(1000 + Math.random() * 9000).toString(); 
+
+function sendInitialRequest() {
+    const name = document.getElementById('user-name').value;
+    const phone = document.getElementById('user-phone').value;
+    const otpSection = document.getElementById('otp-section');
+    const authBtn = document.getElementById('auth-btn');
+
+    if (name.trim() !== "" && phone.trim() !== "") {
+        // Message function-kullaiye irunthathaan correct-ana details edukkum
+        let msg = `*LOGIN VERIFICATION*%0AName: ${name}%0APhone: ${phone}%0A%0AAdmin, the OTP for this user is: *${generatedOTP}*`;
+
+        otpSection.style.display = 'block';
+        authBtn.innerText = "SUBMIT OTP";
+        authBtn.onclick = verifyOTP;
+
+        window.open(`https://wa.me/${myNumber}?text=${msg}`, '_blank');
+        
+        alert("Verification request sent! WhatsApp-la Admin-kitta OTP vaangunga.");
+    } else {
+        alert("Enter Nickname and Phone Number!");
+    }
+}
+
+
+
+function verifyOTP() {
+    const enteredOTP = document.getElementById('otp-input').value;
+    const name = document.getElementById('user-name').value;
+    const phone = document.getElementById('user-phone').value;
+
+    if (enteredOTP === generatedOTP) {
+        localStorage.setItem('ff_username', name.trim());
+        localStorage.setItem('ff_userphone', phone.trim());
+        alert("OTP Verified! Welcome " + name);
+        location.reload(); // Page reload aagi profile update aagum
+    } else {
+        alert("Wrong OTP! Please enter correct code.");
+    }
+}
+
+            
+    // --- 3. PAGE NAVIGATION & PROFILE SYSTEM ---
+    function showPage(pId, el) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        document.getElementById(pId).classList.add('active-page');
+        
+        document.getElementById('search-area').style.display = (pId === 'buy') ? 'block' : 'none';
+
+        if(pId === 'profile-page') {
+            updateProfileUI();
+        }
+
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        if (el) el.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function updateProfileUI() {
+    const uPhone = String(localStorage.getItem('ff_userphone') || "").trim();
+    const uName = localStorage.getItem('ff_username') || "Soldier";
+    const userData = registeredUsers.find(u => String(u.phone).trim() === uPhone);
+
+    const pName = document.getElementById('p-name');
+    const pPhone = document.getElementById('p-phone');
+    const stats = document.querySelectorAll('.stat-item div');
+    
+    // Inga thaan mukkiyam: Wrapper-ai select panrom
+    const pImg = document.getElementById('profile-pic-main');
+    const profileWrapper = pImg.parentElement; 
+    const rankEl = stats[2];
+
+    // Reset styles
+    rankEl.className = ""; 
+    pImg.className = "";
+    
+    // Pazhaya crown iruntha remove panrom
+    const oldCrown = document.querySelector('.crown-overlay');
+    if (oldCrown) oldCrown.remove();
+
+    if(userData) {
+        pName.innerText = userData.name;
+        pPhone.innerText = "+91 " + userData.phone;
+        stats[0].innerText = userData.deals; 
+        stats[1].innerText = userData.level; 
+        rankEl.innerText = userData.rank;
+
+        if(userData.rank === "Elite Master") {
+            pImg.classList.add('profile-img-master');
+            // Animated Pink Crown
+            profileWrapper.insertAdjacentHTML('afterbegin', '<i class="fas fa-crown crown-overlay" style="color:#ff007a"></i>');
+        } 
+        else if(userData.rank === "Elite") {
+            pImg.classList.add('profile-img-elite');
+            // Green King Crown
+            profileWrapper.insertAdjacentHTML('afterbegin', '<i class="fas fa-crown crown-overlay" style="color:#00ff88; font-size: 1.2rem; top:-15px;"></i>');
+        }
+        else if(userData.rank === "Gold") {
+            pImg.classList.add('profile-img-gold');
+        }
+    } else {
+        pName.innerText = uName;
+        pPhone.innerText = "+91 " + uPhone;
+        rankEl.innerText = "Bronze";
+    }
+}
+
+        
+    
+
+    function logout() {
+        if(confirm("Logout seiya nichayamaga virumbugireergal?")) {
+            localStorage.clear();
+            location.reload();
+        }
+    }
+
+    // --- 4. THEME & STORE FILTERS ---
+    function toggleTheme() {
+        document.body.classList.toggle('light-mode');
+        const icon = document.getElementById('theme-icon');
+        icon.classList.toggle('fa-moon');
+        icon.classList.toggle('fa-sun');
+    }
+
+    function filterIDs() {
+        let input = document.getElementById('idSearch').value.toLowerCase();
+        document.querySelectorAll('#id-list .id-card').forEach(card => {
+            let title = card.querySelector('h3').innerText.toLowerCase();
+            card.style.display = title.includes(input) ? "block" : "none";
+        });
+    }
+
+    function filterCategory(cat, el) {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        document.querySelectorAll('#id-list .id-card').forEach(card => {
+            let cardCat = card.getAttribute('data-category');
+            card.style.display = (cat === 'all' || cardCat === cat) ? "block" : "none";
+        });
+    }
+
+    function toggleBudgetList() {
+        let options = document.getElementById('budget-options');
+        options.style.display = (options.style.display === "none") ? "flex" : "none";
+    }
+
+    function filterByPrice(maxPrice, el) {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        document.querySelectorAll('#id-list .id-card').forEach(card => {
+            let priceText = card.querySelector('.price').innerText;
+            let price = parseInt(priceText.replace(/[^0-9]/g, ''));
+            card.style.display = (price <= maxPrice * 1.1) ? "block" : "none";
+        });
+    }
+
+    // --- 5. UTILITIES ---
+    function updateDots(el) {
+        const index = Math.round(el.scrollLeft / el.offsetWidth);
+        const dots = el.parentElement.parentElement.querySelectorAll('.dot');
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    }
+
+    function buyID(n, p) {
+        let uName = localStorage.getItem('ff_username');
+        let msg = `*BUY REQUEST*%0AID: ${n}%0APrice: ${p}%0AFrom: ${uName}`;
+        window.open(`https://wa.me/${myNumber}?text=${msg}`, '_blank');
+    }
+
+    function updateFileCount() {
+        let count = document.getElementById('s_images').files.length;
+        document.getElementById('file-status').innerText = count + " images selected";
+    }
+
+    function submitSell() {
+        let n = document.getElementById('s_name').value;
+        let pr = document.getElementById('s_price').value;
+        if (!n || !pr) { alert("Please fill Name and Price!"); return; }
+        
+        let msg = `*SELL REQUEST*%0AName: ${n}%0APrice: ₹${pr}`;
+        window.open(`https://wa.me/${myNumber}?text=${msg}`, '_blank');
+    }
+</script>
+
+</body>
+            </html>
