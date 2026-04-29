@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ta">
 <head>
     <meta charset="UTF-8">
@@ -343,8 +343,8 @@ body.light-mode .id-card, body.light-mode .search-box { background: white; borde
     <div class="id-card" data-category="old">
         <div class="slider-wrapper">
             <div style="position: absolute; top: 10px; left: 10px; z-index: 10; background: rgba(0, 0, 0, 0.6); padding: 5px 12px; border-radius: 8px; border: 1px solid var(--primary); backdrop-filter: blur(5px);">
-                <span style="font-size: 0.85rem; font-weight: bold; color: var(--primary);">
-                    <i class="fas fa-user"></i> FF ID: †மரணஇ06380
+                <span style="font-size: 0.85rem; font-weight: bold;">
+                    <i class="fas fa-user"></i> †மரணஇ06380
                 </span>
             </div>
 
@@ -377,7 +377,6 @@ body.light-mode .id-card, body.light-mode .search-box { background: white; borde
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
             <h3 style="font-size: 1.1rem;">MC Funk Bundle</h3>
-            <span style="color: var(--secondary); font-size: 0.8rem; font-weight: bold;">Verified ✅</span>
         </div>
         
         <div style="margin: 5px 0; color: #94a3b8; font-size: 0.85rem; display: flex; gap: 15px;">
@@ -416,28 +415,40 @@ body.light-mode .id-card, body.light-mode .search-box { background: white; borde
         </div>
         <h2 id="p-name" style="font-family: 'Orbitron'; color: var(--primary);">Soldier</h2>
         <p id="p-phone" style="color: #94a3b8; margin-bottom: 20px;">+91 0000000000</p>
+        
         <div class="stats-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 25px;">
             <div class="stat-item" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;">
-                <div style="font-size: 1.2rem; font-weight: bold; color: var(--secondary);">0</div><small>Deals</small>
+                <div style="font-size: 1.2rem; font-weight: bold; color: var(--secondary);">0</div>
+                <small>Deals</small>
             </div>
+
             <div class="stat-item" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;">
-                <div style="font-size: 1.2rem; font-weight: bold; color: var(--primary);">0</div><small>Level</small>
+                <div style="font-size: 1.2rem; font-weight: bold; color: #ffcc00; display: flex; align-items: center; justify-content: center; gap: 4px;">
+                    <i class="fas fa-coins"></i> <span id="p-coins">0</span>
+                </div>
+                <small>Coins</small>
             </div>
+
             <div class="stat-item" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;">
-                <div id="p-rank" style="font-size: 1rem; font-weight: bold; color: var(--accent);">Bronze</div><small>Rank</small>
+                <div id="p-rank" style="font-size: 1rem; font-weight: bold; color: var(--accent);">Bronze</div>
+                <small>Rank</small>
             </div>
         </div>
+        
         <button class="btn-sell" style="background: var(--accent); color: white;" onclick="logout()">LOGOUT</button>
     </div>
 </div>
+
+
 
 <div class="bottom-nav">
     <div class="nav-item active" onclick="showPage('home', this)"><i class="fas fa-home"></i>Home</div>
     <div id="nav-buy" class="nav-item" onclick="showPage('buy', this)"><i class="fas fa-shopping-bag"></i>Store</div>
     <div id="nav-sell" class="nav-item" onclick="showPage('sell', this)"><i class="fas fa-plus-circle"></i>Sell</div>
-    <div class="nav-item" onclick="showPage('profile-page', this)"><i class="fas fa-user-circle"></i>Profile</div>
+    <div id="nav-profile" class="nav-item" onclick="showPage('profile-page', this)"><i class="fas fa-user-circle"></i>Profile</div>
     <a href="https://wa.me/917845229384" class="nav-item" style="color: #25d366;"><i class="fab fa-whatsapp"></i>Contact</a>
 </div>
+
 
 
 
@@ -516,19 +527,39 @@ function verifyOTP() {
             
     // --- 3. PAGE NAVIGATION & PROFILE SYSTEM ---
     function showPage(pId, el) {
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
-        document.getElementById(pId).classList.add('active-page');
-        
-        document.getElementById('search-area').style.display = (pId === 'buy') ? 'block' : 'none';
-
-        if(pId === 'profile-page') {
-            updateProfileUI();
-        }
-
-        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-        if (el) el.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    // 1. Ella page-aiyum hide pannu
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active-page');
+        p.style.display = 'none'; 
+    });
+    
+    // 2. Click panna page-ai kaatu
+    const targetPage = document.getElementById(pId);
+    if (targetPage) {
+        targetPage.classList.add('active-page');
+        targetPage.style.display = 'block'; // Direct-ah block kudunga
     }
+    
+    // 3. Search area logic
+    const searchArea = document.getElementById('search-area');
+    if (pId === 'buy') {
+        searchArea.style.display = 'block';
+    } else {
+        searchArea.style.display = 'none';
+    }
+
+    // 4. Profile update logic
+    if(pId === 'profile-page') {
+        updateProfileUI();
+    }
+
+    // 5. Active class for icons
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (el) el.classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
     function updateProfileUI() {
     const uPhone = String(localStorage.getItem('ff_userphone') || "").trim();
     const uName = localStorage.getItem('ff_username') || "Soldier";
@@ -537,43 +568,41 @@ function verifyOTP() {
     const pName = document.getElementById('p-name');
     const pPhone = document.getElementById('p-phone');
     const stats = document.querySelectorAll('.stat-item div');
-    
-    // Inga thaan mukkiyam: Wrapper-ai select panrom
     const pImg = document.getElementById('profile-pic-main');
     const profileWrapper = pImg.parentElement; 
-    const rankEl = stats[2];
+    const rankEl = document.getElementById('p-rank'); // Correct ID for rank
 
-    // Reset styles
+    // Reset styles & Remove old crown
     rankEl.className = ""; 
     pImg.className = "";
-    
-    // Pazhaya crown iruntha remove panrom
     const oldCrown = document.querySelector('.crown-overlay');
     if (oldCrown) oldCrown.remove();
 
     if(userData) {
+        // User details update
         pName.innerText = userData.name;
         pPhone.innerText = "+91 " + userData.phone;
         stats[0].innerText = userData.deals; 
-        stats[1].innerText = userData.level; 
+        document.getElementById('p-coins').innerText = userData.level; 
         rankEl.innerText = userData.rank;
 
+        // Rank Effects Logic
         if(userData.rank === "Elite Master") {
             pImg.classList.add('profile-img-master');
-            // Animated Pink Crown
             profileWrapper.insertAdjacentHTML('afterbegin', '<i class="fas fa-crown crown-overlay" style="color:#ff007a"></i>');
         } 
         else if(userData.rank === "Elite") {
             pImg.classList.add('profile-img-elite');
-            // Green King Crown
             profileWrapper.insertAdjacentHTML('afterbegin', '<i class="fas fa-crown crown-overlay" style="color:#00ff88; font-size: 1.2rem; top:-15px;"></i>');
         }
         else if(userData.rank === "Gold") {
             pImg.classList.add('profile-img-gold');
         }
     } else {
+        // Default for new users
         pName.innerText = uName;
         pPhone.innerText = "+91 " + uPhone;
+        document.getElementById('p-coins').innerText = "0";
         rankEl.innerText = "Bronze";
     }
 }
@@ -657,4 +686,4 @@ function verifyOTP() {
 </script>
 
 </body>
-            </html>
+    </html>
